@@ -1,0 +1,10 @@
+# Temporary public HTTPS preview; no account/domain or inbound router ports needed.
+# Start with tools/Start-SharedPreview.ps1 so the generated origin is configured.
+services:
+  share:
+    image: cloudflare/cloudflared:latest
+    restart: "no"
+    command: ["tunnel", "--no-autoupdate", "--protocol", "http2", "--url", "http://frontend:80"]
+    depends_on:
+      frontend:
+        condition: service_started
